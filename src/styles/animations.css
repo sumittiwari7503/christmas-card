@@ -1,0 +1,186 @@
+/* Lightweight CSS Animations for Christmas Card Studio */
+
+.card-anim-speed-slow {
+  --anim-scale: 1.55;
+}
+.card-anim-speed-normal {
+  --anim-scale: 1;
+}
+.card-anim-speed-brisk {
+  --anim-scale: 0.62;
+}
+
+@keyframes ccs-snowfall {
+  0% {
+    transform: translate3d(0, -12%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--flake-opacity, 0.85);
+  }
+  85% {
+    opacity: var(--flake-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 18px), 112%, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ccs-snowrise {
+  0% {
+    transform: translate3d(0, 108%, 0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--flake-opacity, 0.88);
+  }
+  84% {
+    opacity: var(--flake-opacity, 0.88);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, -16px), -14%, 0) scale(1.1) rotate(-180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ccs-snowswirl {
+  0% {
+    transform: translate3d(-12px, 104%, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--flake-opacity, 0.88);
+  }
+  50% {
+    transform: translate3d(var(--flake-drift, 24px), 48%, 0) scale(1.05);
+  }
+  82% {
+    opacity: var(--flake-opacity, 0.88);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-drift, 24px) * -0.7), -12%, 0) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes ccs-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes ccs-light-glow {
+  0%,
+  100% {
+    opacity: 0.52;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px currentColor);
+  }
+}
+
+@keyframes ccs-ornament-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes ccs-float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes ccs-fade-rise {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ccs-shimmer-bg {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+}
+
+.ccs-animated .ccs-snow-flake {
+  animation: ccs-snowfall calc(var(--flake-duration, 8s) * var(--anim-scale, 1)) linear infinite;
+  animation-delay: var(--flake-delay, 0s);
+}
+
+.ccs-animated .ccs-snow-flake.is-rising {
+  animation-name: ccs-snowrise;
+}
+
+.ccs-animated .ccs-snow-flake.is-swirl {
+  animation-name: ccs-snowswirl;
+}
+
+.ccs-animated .ccs-star {
+  animation: ccs-twinkle calc(var(--star-duration, 3.2s) * var(--anim-scale, 1)) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+.ccs-animated .ccs-bulb {
+  animation: ccs-light-glow calc(var(--bulb-duration, 2.4s) * var(--anim-scale, 1)) ease-in-out infinite;
+  animation-delay: var(--bulb-delay, 0s);
+}
+
+.ccs-animated .ccs-ornament {
+  transform-origin: top center;
+  animation: ccs-ornament-sway calc(4.2s * var(--anim-scale, 1)) ease-in-out infinite;
+  animation-delay: var(--ornament-delay, 0s);
+}
+
+.ccs-animated .ccs-float-motif {
+  animation: ccs-float-gentle calc(4.6s * var(--anim-scale, 1)) ease-in-out infinite;
+}
+
+.ccs-animated .ccs-bg-ambient {
+  animation: ccs-shimmer-bg calc(7s * var(--anim-scale, 1)) ease-in-out infinite;
+}
+
+.ccs-animated .ccs-fade-text {
+  animation: ccs-fade-rise 240ms ease-out both;
+}
+
+/* Accessibility: honor OS reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ccs-animated .ccs-snow-flake,
+  .ccs-animated .ccs-star,
+  .ccs-animated .ccs-bulb,
+  .ccs-animated .ccs-ornament,
+  .ccs-animated .ccs-float-motif,
+  .ccs-animated .ccs-bg-ambient,
+  .ccs-animated .ccs-fade-text {
+    animation: none !important;
+  }
+}

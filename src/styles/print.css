@@ -1,0 +1,61 @@
+/* Dedicated Print Stylesheet: prints only the customized greeting card cleanly */
+
+@media print {
+  @page {
+    margin: 0.35in;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print,
+  header,
+  footer,
+  aside,
+  .editor-sidebar,
+  .editor-toolbar,
+  .preview-chrome,
+  .toast-region {
+    display: none !important;
+  }
+
+  .studio-root,
+  .editor-layout,
+  .preview-stage {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .card-print-target {
+    box-shadow: none !important;
+    transform: none !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .card-print-target.is-portrait {
+    width: 5in !important;
+    height: 7in !important;
+  }
+
+  .card-print-target.is-landscape {
+    width: 7in !important;
+    height: 5in !important;
+  }
+}
